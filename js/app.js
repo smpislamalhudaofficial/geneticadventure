@@ -36,7 +36,7 @@ const materials = [
       "RNA berperan dalam penggunaan informasi genetik, misalnya dalam proses pembentukan protein. Jadi, kromosom, DNA, gen, dan RNA saling berkaitan, tetapi tidak berada pada tingkat susunan yang sama."
     ],
     points:["Kromosom adalah struktur DNA dan protein yang mengemas informasi genetik.","DNA menyimpan informasi genetik.","Gen merupakan bagian DNA yang membawa instruksi untuk menghasilkan produk fungsional.","RNA membantu penggunaan informasi genetik."],
-    example:"Contoh: informasi genetik berperan dalam menentukan golongan darah dan berbagai karakteristik organisme.",
+    example:"Informasi genetik berperan dalam menentukan golongan darah dan berbagai karakteristik organisme.",
     activity:"match"
   },
   {
@@ -48,7 +48,7 @@ const materials = [
       "Sel kelamin, yaitu sperma dan ovum, masing-masing memiliki 23 kromosom. Jumlah ini memungkinkan jumlah kromosom kembali menjadi 46 setelah pembuahan."
     ],
     points:["Kromatid: salah satu bagian dari kromosom yang telah mengganda.","Sentromer: bagian yang menghubungkan kromatid saudara.","Telomer: bagian ujung kromosom yang membantu melindungi ujung DNA."],
-    example:"Contoh: sel tubuh manusia memiliki 46 kromosom, sedangkan sel sperma dan ovum masing-masing memiliki 23 kromosom.",
+    example:"Sel tubuh manusia memiliki 46 kromosom, sedangkan sel sperma dan ovum masing-masing memiliki 23 kromosom.",
     activity:"chromosome"
   },
   {
@@ -84,7 +84,7 @@ const materials = [
       "Tidak semua bagian DNA merupakan gen. Gen adalah segmen DNA yang memiliki informasi biologis tertentu."
     ],
     points:["Gen merupakan bagian dari DNA.","Alel adalah variasi dari suatu gen.","Lokus adalah posisi gen pada kromosom.","Produk gen dapat berupa protein atau RNA fungsional."],
-    example:"Contoh pembelajaran Mendel: variasi gen pada tanaman ercis dapat berperan dalam perbedaan warna bunga.",
+    example:"pembelajaran Mendel: variasi gen pada tanaman ercis dapat berperan dalam perbedaan warna bunga.",
     activity:"gene"
   },
   {
