@@ -53,7 +53,7 @@ const externalGameCards = [
     icon: "🧬",
     description: "Laboratorium digital untuk menjelajahi materi DNA dan pewarisan sifat.",
     thumbnail: "assets/images/games/DNA Creature.png", // Contoh: "assets/images/games/creature.jpg"
-    link: "https://github.com/smpislamalhudaofficial/simulation_dnacreaturelab" // Masukkan URL permainan
+    link: "https://smpislamalhudaofficial.github.io/simulation_dnacreaturelab/" // Masukkan URL permainan
   }
 ];
 
