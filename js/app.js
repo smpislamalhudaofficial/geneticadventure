@@ -36,24 +36,24 @@ const externalGameCards = [
     title: "Pesawat Terbang Pewarisan Sifat",
     icon: "✈️",
     description: "Aktivitas interaktif untuk mengeksplorasi konsep pewarisan sifat.",
-    thumbnail: "", // Contoh: "assets/images/games/pesawat.jpg"
-    link: "" // Masukkan URL permainan, contoh: "https://contoh-game.com"
+    thumbnail: "assets/images/games/Pesawat.png", // Contoh: "assets/images/games/pesawat.png"
+    link: "https://wordwall.net/id/resource/6282745/game-ipa-pewarisan-sifat" // Masukkan URL permainan
   },
   {
     id: "froggy",
     title: "Froggy Jumps",
     icon: "🐸",
     description: "Permainan interaktif untuk berlatih memahami materi pewarisan sifat.",
-    thumbnail: "", // Contoh: "assets/images/games/froggy.jpg"
-    link: "" // Masukkan URL permainan
+    thumbnail: "assets/images/games/Froggy.png", // Contoh: "assets/images/games/froggy.jpg"
+    link: "https://www.educaplay.com/learning-resources/20566288-kuis_pewarisan_sifat_ipa_kelas_9.html" // Masukkan URL permainan
   },
   {
     id: "creature",
     title: "DNA Creature Lab",
     icon: "🧬",
     description: "Laboratorium digital untuk menjelajahi materi DNA dan pewarisan sifat.",
-    thumbnail: "", // Contoh: "assets/images/games/creature.jpg"
-    link: "" // Masukkan URL permainan
+    thumbnail: "assets/images/games/DNA Creature.png", // Contoh: "assets/images/games/creature.jpg"
+    link: "https://github.com/smpislamalhudaofficial/simulation_dnacreaturelab" // Masukkan URL permainan
   }
 ];
 
