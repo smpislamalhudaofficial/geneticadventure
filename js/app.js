@@ -15,9 +15,48 @@ const musicLabel = $("#musicLabel");
 const musicUpload = $("#musicUpload");
 const musicFile = $("#musicFile");
 const backgroundMusic = $("#backgroundMusic");
+const fullscreenToggle = $("#fullscreenToggle");
+const fullscreenIcon = $("#fullscreenIcon");
+const fullscreenLabel = $("#fullscreenLabel");
 backgroundMusic.volume = 0.26;
 
 const STORAGE_KEY = "geneticAdventure.fullApp.v2";
+
+// ================================================================
+// KONFIGURASI PERMAINAN LABORATORIUM IPA (EDIT DI BAGIAN INI SAJA)
+// 1. Upload/simpan thumbnail ke folder assets/images/games/ di GitHub.
+// 2. Isi properti thumbnail dengan path relatif file gambar tersebut.
+// 3. Isi properti link dengan URL permainan (https://...).
+// 4. Commit perubahan js/app.js dan gambar ke repository GitHub.
+// Perubahan ini akan tampil sama pada semua perangkat yang membuka situs.
+// ================================================================
+const externalGameCards = [
+  {
+    id: "pesawat",
+    title: "Pesawat Terbang Pewarisan Sifat",
+    icon: "✈️",
+    description: "Aktivitas interaktif untuk mengeksplorasi konsep pewarisan sifat.",
+    thumbnail: "", // Contoh: "assets/images/games/pesawat.jpg"
+    link: "" // Masukkan URL permainan, contoh: "https://contoh-game.com"
+  },
+  {
+    id: "froggy",
+    title: "Froggy Jumps",
+    icon: "🐸",
+    description: "Permainan interaktif untuk berlatih memahami materi pewarisan sifat.",
+    thumbnail: "", // Contoh: "assets/images/games/froggy.jpg"
+    link: "" // Masukkan URL permainan
+  },
+  {
+    id: "creature",
+    title: "DNA Creature Lab",
+    icon: "🧬",
+    description: "Laboratorium digital untuk menjelajahi materi DNA dan pewarisan sifat.",
+    thumbnail: "", // Contoh: "assets/images/games/creature.jpg"
+    link: "" // Masukkan URL permainan
+  }
+];
+
 let customMusicUrl = null;
 let quizTimerHandle = null;
 let gameTimerHandle = null;
@@ -36,7 +75,7 @@ const materials = [
       "RNA berperan dalam penggunaan informasi genetik, misalnya dalam proses pembentukan protein. Jadi, kromosom, DNA, gen, dan RNA saling berkaitan, tetapi tidak berada pada tingkat susunan yang sama."
     ],
     points:["Kromosom adalah struktur DNA dan protein yang mengemas informasi genetik.","DNA menyimpan informasi genetik.","Gen merupakan bagian DNA yang membawa instruksi untuk menghasilkan produk fungsional.","RNA membantu penggunaan informasi genetik."],
-    example:"Informasi genetik berperan dalam menentukan golongan darah dan berbagai karakteristik organisme.",
+    example:"Contoh: informasi genetik berperan dalam menentukan golongan darah dan berbagai karakteristik organisme.",
     activity:"match"
   },
   {
@@ -48,7 +87,7 @@ const materials = [
       "Sel kelamin, yaitu sperma dan ovum, masing-masing memiliki 23 kromosom. Jumlah ini memungkinkan jumlah kromosom kembali menjadi 46 setelah pembuahan."
     ],
     points:["Kromatid: salah satu bagian dari kromosom yang telah mengganda.","Sentromer: bagian yang menghubungkan kromatid saudara.","Telomer: bagian ujung kromosom yang membantu melindungi ujung DNA."],
-    example:"Sel tubuh manusia memiliki 46 kromosom, sedangkan sel sperma dan ovum masing-masing memiliki 23 kromosom.",
+    example:"Contoh: sel tubuh manusia memiliki 46 kromosom, sedangkan sel sperma dan ovum masing-masing memiliki 23 kromosom.",
     activity:"chromosome"
   },
   {
@@ -84,7 +123,7 @@ const materials = [
       "Tidak semua bagian DNA merupakan gen. Gen adalah segmen DNA yang memiliki informasi biologis tertentu."
     ],
     points:["Gen merupakan bagian dari DNA.","Alel adalah variasi dari suatu gen.","Lokus adalah posisi gen pada kromosom.","Produk gen dapat berupa protein atau RNA fungsional."],
-    example:"pembelajaran Mendel: variasi gen pada tanaman ercis dapat berperan dalam perbedaan warna bunga.",
+    example:"Contoh pembelajaran Mendel: variasi gen pada tanaman ercis dapat berperan dalam perbedaan warna bunga.",
     activity:"gene"
   },
   {
@@ -201,17 +240,17 @@ const developerProfiles = [
   {
     role:"PENANGGUNG JAWAB",
     name:"Rizqi Anugerah Perdana, S.Kom., M.Pd.",
-    institution:"SMP Islam Al Huda Brondong",
+    institution:"SMP Islam AL Huda Brondong",
     email:"rizqianugerah.perdana@gmail.com",
-    instagram:"rizqi_ap26",
-    facebook:"Rizqi Anugerah Perdana",
+    instagram:"-",
+    facebook:"-",
     image:"profile-01.jpg",
     alt:"Foto profil Rizqi Anugerah Perdana"
   },
   {
     role:"PENGEMBANG MATERI",
     name:"Maf'idatul Inayah, S.Pd.",
-    institution:"SMP Islam Al Huda Brondong",
+    institution:"SMP Islam AL Huda Brondong",
     email:"arinaia89@gmail.com",
     instagram:"-",
     facebook:"-",
@@ -221,17 +260,17 @@ const developerProfiles = [
   {
     role:"PENGEMBANG MATERI",
     name:"Anita Rahayu, S.Pd.",
-    institution:"SMP Islam Al Huda Brondong",
+    institution:"SMP Islam AL Huda Brondong",
     email:"anita.sempia@gmail.com",
-    instagram:"anietasabrinazahwa",
-    facebook:"Anieta Sabrina Zahwa",
+    instagram:"-",
+    facebook:"-",
     image:"profile-03.jpg",
     alt:"Foto profil Anita Rahayu"
   },
   {
     role:"PENGEMBANG MEDIA",
     name:"Faishal Al Idrus",
-    institution:"SMP Islam Al Huda Brondong",
+    institution:"SMP Islam AL Huda Brondong",
     email:"alidrus.faishal@gmail.com",
     instagram:"ide.faishal",
     facebook:"-",
@@ -412,7 +451,8 @@ function safeSessionGet(){
   try{
     const raw=sessionStorage.getItem(STORAGE_KEY);
     if(raw){const parsed=JSON.parse(raw);if(parsed&&parsed.route){
-      if(parsed.game&&parsed.game.id&&(!parsed.game.activityState||parsed.game.activityVersion!==3)){parsed.game=null;if(parsed.route.screen==="game"||parsed.route.screen==="game-result")parsed.route={screen:"game-menu",index:0};}
+      if(parsed.route.screen==="game"||parsed.route.screen==="game-result"){parsed.game=null;parsed.route={screen:"game-menu",index:0};}
+      else if(parsed.game&&parsed.game.id&&(!parsed.game.activityState||parsed.game.activityVersion!==3)){parsed.game=null;}
       if(parsed.quiz&&(!Array.isArray(parsed.quiz.questionOrder)||parsed.quiz.questionOrder.length!==quizBank.length)){
         parsed.quiz=null;
         if(parsed.route.screen==="quiz"||parsed.route.screen==="quiz-result")parsed.route={screen:"quiz-intro",index:0};
@@ -486,7 +526,7 @@ function renderHome(){
   return `<section class="screen"><div class="hero"><div class="hero-copy"><span class="eyebrow"><span class="eyebrow-dot"></span>MEDIA PEMBELAJARAN INTERAKTIF</span><h1><span class="chapter">BAB 4</span>PEWARISAN<br>SIFAT</h1><p class="lead">Yuk, jelajahi rahasia materi genetik, ekspresi gen, dan bagaimana sifat diwariskan dari generasi ke generasi.</p><button class="primary-btn" data-route="apersepsi" type="button">▶ &nbsp; MULAI BELAJAR!</button><div><span class="hero-sticker">✦ Belajar jadi petualangan sains!</span></div></div>${heroArt()}</div><div class="prototype-note">Mulai dari apersepsi, pelajari 14 materi, lalu uji pemahaman melalui game dan quiz.</div></section>`;
 }
 function renderApersepsi(){
-  return `${heading("APERSEPSI","Mengapa Kita Mirip Orang Tua Kita?","Pernahkah kamu memperhatikan bahwa beberapa karakteristikmu mirip dengan ayah atau ibu?")}
+  return `${heading("APERSEPSI","Mengapa Kita Mirip Orang Tua?","Pernahkah kamu memperhatikan bahwa beberapa karakteristikmu mirip dengan ayah atau ibu?")}
   <div class="card content-card"><div class="appersepsi-grid"><div class="family-art">${familyArt()}</div><div class="question-panel"><span class="eyebrow">PERTANYAAN PEMANTIK</span><h2>Menurutmu, mengapa anak dapat memiliki kemiripan dengan kedua orang tuanya?</h2><p class="question-text">Pilih jawaban yang paling tepat. Perhatikan hubungan antara orang tua, keturunan, dan informasi genetik.</p><div class="answer-list">
   <button class="answer-btn ${state.apersepsiCorrect?"":" "}" data-apersepsi="A" type="button"><span class="letter">A</span><span>Karena anak selalu memiliki wajah yang sama persis dengan orang tuanya.</span></button>
   <button class="answer-btn ${state.apersepsiCorrect?"correct":""}" data-apersepsi="B" type="button"><span class="letter">B</span><span>Karena anak mewarisi informasi genetik dari kedua orang tuanya.</span></button>
@@ -662,17 +702,33 @@ function startProfileSlideshow(){
   },7000);
 }
 
+function normalizeGameUrl(value){
+  let candidate=String(value||"").trim();
+  if(!candidate)return "";
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(candidate))candidate=`https://${candidate}`;
+  try{const parsed=new URL(candidate);return ["http:","https:"].includes(parsed.protocol)?parsed.href:"";}catch(e){return "";}
+}
+
 function renderGameMenu(){
-  return `${heading("LABORATORIUM IPA","Laboratorium IPA","Pilih salah satu dari tiga laboratorium dengan delapan stasiun. Setiap stasiun memakai cara interaksi yang sesuai dengan konsep biologinya: drag-and-drop, hotspot bertahap, pilihan variabel, slider, atau simulasi proses.") }
-  <div class="card form-card game-setup-card" style="margin-bottom:18px">
-    <div class="field-group"><label for="gamePlayerName">Nama pemain</label><input id="gamePlayerName" class="text-input" placeholder="Masukkan nama kamu" value="${esc(state.game?.name||"")}"></div>
-    <div class="field-group" style="margin-top:13px"><label for="gameMode">Mode praktikum</label><select id="gameMode" class="field-control"><option value="practice" ${state.game?.mode!=="challenge"?"selected":""}>Mode latihan · tanpa batas waktu</option><option value="challenge" ${state.game?.mode==="challenge"?"selected":""}>Mode tantangan · menggunakan timer</option></select></div>
-    <p class="muted" style="font-size:12px;margin:9px 0 0">Mode latihan cocok untuk memahami proses. Mode tantangan menambahkan batas waktu, tetapi seluruh mekanik tetap sama.</p>
-  </div>
-  <div class="game-grid">
-    ${Object.entries(gameSets).map(([id,g])=>`<article class="card game-card"><div class="game-icon">${g.icon}</div><span class="badge ${id==="puzzle"?"easy":id==="dna"?"medium":"hard"}">${g.level}</span><h3>${g.title}</h3><p>${g.description}</p><p class="muted">${g.stations} stasiun praktikum · beberapa model interaksi</p><button class="primary-btn" data-game-start="${id}" type="button">Masuk Laboratorium →</button></article>`).join("")}
-  </div>
-  <div class="prototype-note">Setiap stasiun menggunakan mekanisme berbeda. Drag-and-drop mendukung mouse dan layar sentuh, sedangkan pilihan variabel dan simulasi bertahap memberi umpan balik langsung.</div>`;
+  return `${heading("LABORATORIUM IPA","Laboratorium IPA","Pilih salah satu permainan interaktif untuk mempelajari pewarisan sifat.")}
+  <div class="external-game-grid">
+    ${externalGameCards.map((game,index)=>{
+      const link=normalizeGameUrl(game.link);
+      const image=String(game.thumbnail||"").trim();
+      return `<article class="card external-game-card">
+        <div class="external-game-thumb">
+          ${image?`<img class="external-game-image" src="${esc(image)}" alt="Thumbnail ${esc(game.title)}" loading="lazy">`:`<div class="external-game-placeholder"><span aria-hidden="true">${game.icon}</span><strong>Thumbnail permainan</strong><small>Tambahkan gambar di assets/images/games/ melalui GitHub</small></div>`}
+          <span class="external-game-number">PERMAINAN 0${index+1}</span>
+        </div>
+        <div class="external-game-content">
+          <div class="external-game-title-row"><span class="external-game-icon" aria-hidden="true">${game.icon}</span><span class="external-game-kicker">GENETIC ADVENTURE</span></div>
+          <h3>${esc(game.title)}</h3>
+          <p>${esc(game.description)}</p>
+          <button class="primary-btn external-game-open" data-game-open="${esc(game.id)}" type="button" ${link?"":"disabled"}>${link?"Buka Permainan →":"Link belum diatur"}</button>
+        </div>
+      </article>`;
+    }).join("")}
+  </div>`;
 }
 
 function svgArt(viewBox,label,content){
@@ -1841,6 +1897,13 @@ function closeMenu(){menuPanel.hidden=true;menuBackdrop.hidden=true;menuToggle.s
 function openMenu(){menuPanel.hidden=false;menuBackdrop.hidden=false;menuToggle.setAttribute("aria-expanded","true");}
 
 document.addEventListener("click",event=>{
+  const openExternalGame=event.target.closest("[data-game-open]");
+  if(openExternalGame){
+    const game=externalGameCards.find(item=>item.id===openExternalGame.dataset.gameOpen);
+    const url=normalizeGameUrl(game?.link||"");
+    if(url)window.open(url,"_blank","noopener,noreferrer");
+    return;
+  }
   const routeBtn=event.target.closest("[data-route]");
   if(routeBtn){routeTo(routeBtn.dataset.route,Number(routeBtn.dataset.index||0));return;}
   const action=event.target.closest("[data-action]");
@@ -2068,6 +2131,31 @@ musicFile.addEventListener("change",()=>{
   musicUpload.textContent="Dipilih";
   musicUpload.title=`Musik pilihan: ${file.name}`;
 });
+
+function syncFullscreenControl(){
+  const active=Boolean(document.fullscreenElement||document.webkitFullscreenElement);
+  fullscreenToggle.setAttribute("aria-pressed",String(active));
+  fullscreenIcon.textContent=active?"⤡":"⛶";
+  fullscreenLabel.textContent=active?"Keluar Fullscreen":"Layar Penuh";
+  fullscreenToggle.title=active?"Keluar dari layar penuh":"Tampilkan layar penuh";
+}
+fullscreenToggle.addEventListener("click",async()=>{
+  try{
+    if(document.fullscreenElement||document.webkitFullscreenElement){
+      if(document.exitFullscreen)await document.exitFullscreen();
+      else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+    }else{
+      const root=document.documentElement;
+      if(root.requestFullscreen)await root.requestFullscreen();
+      else if(root.webkitRequestFullscreen)root.webkitRequestFullscreen();
+      else{fullscreenToggle.title="Mode layar penuh tidak didukung browser ini";return;}
+    }
+  }catch(error){fullscreenToggle.title="Browser menolak permintaan layar penuh";}
+  syncFullscreenControl();
+});
+document.addEventListener("fullscreenchange",syncFullscreenControl);
+document.addEventListener("webkitfullscreenchange",syncFullscreenControl);
+syncFullscreenControl();
 
 render();
 })();

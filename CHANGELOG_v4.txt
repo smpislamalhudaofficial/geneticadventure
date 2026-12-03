@@ -1,0 +1,11 @@
+GENETIC ADVENTURE - CHANGELOG v4 BIRU INTERAKTIF
+
+- Mempertahankan tombol Layar Penuh tetap di pojok kanan bawah dengan dukungan Fullscreen API dan sinkronisasi status saat keluar melalui ESC.
+- Mempertahankan tiga kartu permainan eksternal: Pesawat Terbang Pewarisan Sifat, Froggy Jumps, dan DNA Creature Lab.
+- Menghapus seluruh panel pengaturan thumbnail dan tautan dari website.
+- Menghapus penyimpanan thumbnail/link permainan melalui localStorage.
+- Menetapkan satu sumber konfigurasi permanen pada daftar externalGameCards di js/app.js.
+- Menyediakan properti thumbnail untuk path aset di assets/images/games/ dan properti link untuk URL masing-masing permainan.
+- Tombol permainan otomatis aktif jika URL valid diisi di js/app.js; jika kosong, tombol tampil nonaktif.
+- Memperbarui README dan panduan folder aset permainan untuk alur GitHub Pages.
+- Mempertahankan materi pembelajaran, 20 soal quiz, ekspor XLSX, musik, profil pengembang, dan kode laboratorium lama sebagai cadangan.

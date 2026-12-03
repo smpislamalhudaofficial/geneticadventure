@@ -1,6 +1,6 @@
 GENETIC ADVENTURE - MPI PEWARISAN SIFAT KELAS IX
 Paket aplikasi offline - HTML, CSS, dan JavaScript lokal.
-Versi: v3 Biru Interaktif
+Versi: v4 Biru Interaktif
 
 CARA MENJALANKAN
 1. Ekstrak ZIP ke sebuah folder.
@@ -17,14 +17,12 @@ FITUR UTAMA
 - Simulasi pasangan basa DNA dan transkripsi mRNA.
 - Aktivitas kromosom, genotipe, fenotipe, ekspresi gen, dan golongan darah ABO.
 - Simulasi persilangan monohibrid dan tabel Punnett dihibrid 4 x 4.
-- Tiga laboratorium Virtual Biology Lab dengan total delapan stasiun.
-- Genetic Puzzle: merakit pengemasan DNA dengan drag-and-drop; mengidentifikasi telomer, sentromer, dan kromatid melalui hotspot bertahap; mengeksplorasi gen dan alel dengan pilihan variabel.
-- DNA Challenge: menyusun pasangan basa komplementer dengan drag-and-drop; menjalankan transkripsi DNA menjadi mRNA secara bertahap; mengklasifikasikan ciri DNA/RNA menggunakan dropdown.
-- Mendel Master: mengubah genotipe kedua induk monohibrid melalui dropdown dan melihat tabel Punnett otomatis; mengatur jumlah keturunan dihibrid dengan slider untuk membandingkan hasil sampel dan rasio teoretis 9:3:3:1.
-- Drag-and-drop mendukung mouse dan layar sentuh melalui Pointer Events. Alternatif tap-to-place tetap tersedia pada perangkat sentuh; slot perakitan juga dapat dioperasikan dengan keyboard.
-- Setiap stasiun memiliki pemeriksaan otomatis, umpan balik, progres, dan kesimpulan hasil eksperimen.
-- Dua mode praktikum: latihan tanpa batas waktu dan tantangan dengan timer.
-- Penilaian praktikum berdasarkan ketepatan aktivitas, ketuntasan stasiun, konsistensi, dan efisiensi.
+- Laboratorium IPA menampilkan tiga kartu permainan eksternal: Pesawat Terbang Pewarisan Sifat, Froggy Jumps, dan DNA Creature Lab.
+- Thumbnail dan tautan ketiga permainan diatur secara permanen melalui properti `thumbnail` dan `link` pada daftar `externalGameCards` di `js/app.js`.
+- Tidak ada panel upload thumbnail maupun pengaturan tautan di website.
+- Thumbnail disimpan di `assets/images/games/` dan ikut dipublikasikan melalui GitHub Pages untuk seluruh perangkat.
+- Tombol Layar Penuh tersedia secara tetap di pojok kanan bawah dan dapat digunakan untuk masuk/keluar mode fullscreen pada browser yang mendukungnya.
+- Kode laboratorium interaktif versi sebelumnya tetap disimpan di JavaScript sebagai cadangan, tetapi tidak lagi ditampilkan melalui menu Laboratorium IPA.
 - Quiz 20 soal LOTS, MOTS, HOTS berbasis cerita, data, dan penalaran dengan timer 20 menit.
 - Urutan 20 soal diacak setiap kali peserta memulai sesi baru dan tetap tersimpan selama sesi aktif.
 - Area ilustrasi untuk setiap soal; jika gambar belum tersedia, placeholder menampilkan petunjuk dan nama file.
@@ -34,21 +32,24 @@ FITUR UTAMA
 - Tema antarmuka biru modern, responsif untuk HP, tablet, laptop, dan komputer.
 - Logo brand, favicon browser, dan ikon layar utama menggunakan aset SVG/PNG lokal yang dapat diganti.
 
-TIGA LABORATORIUM DAN DELAPAN STASIUN
-1. Genetic Puzzle
-   - Stasiun 1: Merakit kemasan DNA - drag-and-drop / tap-to-place.
-   - Stasiun 2: Identifikasi bagian kromosom - hotspot dan panduan langkah.
-   - Stasiun 3: Gen atau alel - select dan visualisasi lokus.
-2. DNA Challenge
-   - Stasiun 1: Pasangan basa DNA - drag-and-drop / tap-to-place.
-   - Stasiun 2: Transkripsi mRNA - step-by-step, putar otomatis, jeda, lanjut, dan reset.
-   - Stasiun 3: Klasifikasi DNA/RNA - dropdown dengan umpan balik langsung.
-3. Mendel Master
-   - Stasiun 1: Persilangan monohibrid - select genotipe induk dan tabel Punnett otomatis.
-   - Stasiun 2: Persilangan dihibrid - slider jumlah keturunan, simulasi acak, dan perbandingan rasio teoretis.
+KARTU PERMAINAN EKSTERNAL
+1. Pesawat Terbang Pewarisan Sifat
+2. Froggy Jumps
+3. DNA Creature Lab
 
-PENGGANTIAN ILUSTRASI SVG LABORATORIUM
-Lihat assets/images/lab/README.txt. Delapan file SVG di folder tersebut dapat diganti tanpa mengubah JavaScript selama nama file dipertahankan:
+PENGATURAN THUMBNAIL DAN LINK (MELALUI GITHUB)
+- Semua pengaturan dilakukan di file `js/app.js`, pada bagian “KONFIGURASI PERMAINAN LABORATORIUM IPA (EDIT DI BAGIAN INI SAJA)”.
+- Unggah file gambar ke folder `assets/images/games/` pada repository GitHub.
+- Isi properti `thumbnail` pada kartu terkait dengan path relatif gambar, misalnya `assets/images/games/pesawat.jpg`.
+- Isi properti `link` dengan alamat permainan, misalnya `https://alamat-permainan-anda.com`.
+- Ulangi untuk Froggy Jumps dan DNA Creature Lab.
+- Commit/push gambar dan perubahan `js/app.js` ke GitHub. Setelah GitHub Pages diperbarui, semua siswa akan melihat thumbnail dan tautan yang sama.
+- Jika properti `thumbnail` atau `link` masih kosong, kartu menampilkan placeholder atau tombol nonaktif “Link belum diatur”.
+- Tidak ada pengaturan thumbnail/tautan yang disimpan di localStorage dan tidak ada panel pengaturan pada website.
+- Lihat `assets/images/games/README.txt` untuk contoh konfigurasi.
+
+ASET SVG LABORATORIUM VERSI LAMA (CADANGAN)
+Kode dan aset laboratorium internal versi sebelumnya tetap disimpan sebagai cadangan, tetapi tidak ditampilkan pada menu Laboratorium IPA yang baru. Lihat assets/images/lab/README.txt. Delapan file SVG di folder tersebut dapat diganti tanpa mengubah JavaScript selama nama file dipertahankan:
 - packaging.svg
 - chromosome.svg
 - gene-allele.svg
@@ -69,7 +70,7 @@ Lihat assets/images/README.txt.
 Pertahankan nama file agar aset pengganti langsung terbaca. Untuk logo/favicons, gunakan bentuk sederhana, kontras tinggi, dan latar yang sesuai.
 
 PENYIMPANAN
-Aplikasi memakai sessionStorage untuk menyimpan halaman aktif, jawaban quiz, dan progres sesi pada tab browser yang sama. Data tidak disinkronkan antarkomputer dan akan hilang ketika sesi/tab ditutup sesuai spesifikasi.
+Aplikasi memakai sessionStorage untuk menyimpan halaman aktif, jawaban quiz, dan progres sesi pada tab browser yang sama. Thumbnail dan tautan permainan merupakan konfigurasi statis di `js/app.js` serta aset repository GitHub, sehingga tersedia konsisten pada semua perangkat setelah situs diperbarui.
 
 EKSPOR EXCEL
 Ekspor XLSX dibuat secara lokal oleh aplikasi, tanpa CDN atau koneksi internet. File memiliki dua sheet: Rekap Nilai dan Detail Jawaban.
@@ -80,6 +81,8 @@ Lihat assets/images/README.txt untuk nama file, lokasi, dan rekomendasi resolusi
 CATATAN PENGGUNAAN
 - Musik tidak otomatis diputar ketika halaman dibuka karena browser umumnya memerlukan tindakan pengguna. Tekan tombol Musik untuk memulai.
 - Gunakan tombol Ganti Musik untuk memilih file audio dari perangkat.
+- Gunakan tombol Layar Penuh di pojok kanan bawah untuk memperbesar tampilan aplikasi. Browser yang tidak mendukung Fullscreen API tidak dapat menjalankan fitur ini.
+- Untuk mengubah thumbnail atau link permainan, edit konfigurasi `externalGameCards` di `js/app.js`, unggah gambar ke `assets/images/games/`, lalu publikasikan ulang melalui GitHub.
 - Timer quiz berjalan selama quiz aktif. Jika waktu habis, jawaban otomatis dikumpulkan.
 - Pada mode tantangan, timer game berjalan mundur; mode latihan menggunakan pencatat waktu tanpa batas.
 - Progres game dan quiz disimpan selama sesi aktif pada tab browser yang sama.
